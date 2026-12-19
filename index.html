@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aether Flight — Sky Rings</title>
+<meta name="description" content="Aether Flight: a fast, beautiful browser flight game. Thread glowing sky rings, gather starlight, dodge storm rocks, and ride the boost through dawn to night.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Aether Flight game">
+  <canvas id="game" aria-label="Flight game canvas. Use arrow keys or WASD to steer, Space to boost."></canvas>
+
+  <!-- HUD -->
+  <section id="hud" class="hidden" aria-live="off">
+    <div class="hud-top">
+      <div class="hud-card score-card">
+        <span class="hud-label">SCORE</span>
+        <span id="score" class="hud-value">0</span>
+        <span id="combo" class="combo">×1 COMBO</span>
+      </div>
+      <div class="hud-card center-card">
+        <span class="hud-label" id="levelLabel">LEVEL 1 · DAWN</span>
+        <div class="progress-track"><div id="levelProgress"></div></div>
+        <span id="distance" class="hud-sub">0 m</span>
+      </div>
+      <div class="hud-card right-card">
+        <span class="hud-label">SPEED</span>
+        <span class="hud-value"><span id="speed">0</span><small> km/h</small></span>
+        <span id="bestHud" class="hud-sub">BEST 0</span>
+      </div>
+    </div>
+    <div class="hud-bottom">
+      <div class="meter">
+        <span class="hud-label">HULL</span>
+        <div class="meter-track"><div id="hullBar" class="meter-fill hull"></div></div>
+      </div>
+      <div class="meter">
+        <span class="hud-label">BOOST <kbd>SPACE</kbd></span>
+        <div class="meter-track"><div id="boostBar" class="meter-fill boost"></div></div>
+      </div>
+      <div class="hud-buttons">
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Sound (M)">♪</button>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">❚❚</button>
+      </div>
+    </div>
+    <div id="toast" class="toast" aria-hidden="true"></div>
+    <div id="damageFlash" aria-hidden="true"></div>
+  </section>
+
+  <!-- Title -->
+  <section id="titleScreen" class="panel-wrap">
+    <div class="panel title-panel">
+      <p class="eyebrow">A BROWSER FLIGHT GAME</p>
+      <h1>AETHER<span>FLIGHT</span></h1>
+      <p class="tagline">Thread the sky rings. Gather starlight.<br>Outrun the storm rocks from dawn to night.</p>
+      <button id="startBtn" class="primary-btn" type="button">▶&nbsp; Take off</button>
+      <div class="controls-grid">
+        <div><kbd>←↑↓→</kbd> / <kbd>WASD</kbd><span>Steer</span></div>
+        <div><kbd>SPACE</kbd><span>Boost</span></div>
+        <div><kbd>P</kbd><span>Pause</span></div>
+        <div><kbd>M</kbd><span>Mute</span></div>
+        <div class="wide">🖱️ Drag or 👆 touch-drag to steer · hold second finger / press &amp; hold to boost</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot ring-dot"></i> Ring +100 · dead-centre +250</span>
+        <span><i class="dot star-dot"></i> Starlight +50 &amp; boost</span>
+        <span><i class="dot rock-dot"></i> Storm rock − hull</span>
+      </div>
+      <p id="bestTitle" class="best-line"></p>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pauseScreen" class="panel-wrap hidden">
+    <div class="panel small-panel">
+      <p class="eyebrow">PAUSED</p>
+      <h2>Holding pattern</h2>
+      <button id="resumeBtn" class="primary-btn" type="button">▶&nbsp; Resume</button>
+      <button id="restartFromPauseBtn" class="ghost-btn" type="button">Restart flight</button>
+      <button id="quitToTitleBtn" class="ghost-btn" type="button">Back to title</button>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section id="overScreen" class="panel-wrap hidden">
+    <div class="panel small-panel">
+      <p class="eyebrow">FLIGHT COMPLETE</p>
+      <h2 id="overTitle">Touchdown</h2>
+      <p id="newBest" class="new-best hidden">★ NEW BEST ★</p>
+      <div class="stats-grid">
+        <div><span>Score</span><strong id="finalScore">0</strong></div>
+        <div><span>Best</span><strong id="finalBest">0</strong></div>
+        <div><span>Distance</span><strong id="finalDistance">0 m</strong></div>
+        <div><span>Rings</span><strong id="finalRings">0</strong></div>
+        <div><span>Perfect</span><strong id="finalPerfect">0</strong></div>
+        <div><span>Max combo</span><strong id="finalCombo">×1</strong></div>
+      </div>
+      <button id="againBtn" class="primary-btn" type="button">↻&nbsp; Fly again</button>
+      <button id="titleFromOverBtn" class="ghost-btn" type="button">Back to title</button>
+    </div>
+  </section>
+
+  <div id="touchHint" class="touch-hint hidden">Drag to steer · two fingers to boost</div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
