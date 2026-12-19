@@ -9,12 +9,12 @@ drawn procedurally on Canvas and every sound is synthesized with WebAudio.
 
 ## Play
 
-Open `index.html` in any modern browser — that's it.
+Open `game/index.html` in any modern browser — that's it.
 
 Or serve it locally:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory game
 # then visit http://localhost:8000
 ```
 
